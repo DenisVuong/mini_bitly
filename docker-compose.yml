@@ -1,6 +1,7 @@
 version: '3.8'
 
 services:
+  # Base de données
   db:
     image: postgres:15
     container_name: mini_bitly_postgres
@@ -13,6 +14,33 @@ services:
       - "5432:5432"
     volumes:
       - pgdata:/var/lib/postgresql/data
+
+  # Backend (Node.js)
+  backend:
+    build:
+      context: ./backend
+    container_name: mini_bitly_backend
+    restart: always
+    ports:
+      - "3000:3000"
+    environment:
+      - DB_HOST=db  # C'est ce nom qui permet au backend de trouver la BD
+      - POSTGRES_USER=${POSTGRES_USER}
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
+      - POSTGRES_DB=${POSTGRES_DB}
+    depends_on:
+      - db # S'assure que la DB démarre avant le backend
+
+  # Frontend (React + Nginx)
+  frontend:
+    build:
+      context: ./frontend
+    container_name: mini_bitly_frontend
+    restart: always
+    ports:
+      - "5173:80" # On map le port local 5173 vers le port 80 de Nginx
+    depends_on:
+      - backend
 
 volumes:
   pgdata:

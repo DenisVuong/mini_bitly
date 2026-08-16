@@ -8,7 +8,7 @@ const { Client } = pg;
 
 const client = new Client({
     user: process.env.POSTGRES_USER || 'postgres',
-    host: 'localhost',
+    host: process.env.DB_HOST || 'localhost',
     database: process.env.POSTGRES_DB || 'postgres',
     password: process.env.POSTGRES_PASSWORD || 'admin',
     port: 5432,
