@@ -17,7 +17,7 @@ jobs:
           username: ubuntu
           key: ${{ secrets.SSH_PRIVATE_KEY }}
           script: |
-            cd mini-bitly
+            cd mini_bitly
             git pull origin main
             docker compose up -d --build
         
