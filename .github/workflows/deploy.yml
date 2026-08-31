@@ -1,0 +1,23 @@
+name: Déploiement automatique sur AWS
+
+on:
+  push:
+    branches:
+      - main 
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name : Connexion SSH et mise à jour du serveur
+        uses: appleboy/ssh-action@v1.0.3
+        with: 
+          host: ${{ secrets.SERVER_IP }}
+          username: ubuntu
+          key: ${{ secrets.SSH_PRIVATE_KEY }}
+          script: |
+            cd mini-bitly
+            git pull origin main
+            docker compose up -d --build
+        
