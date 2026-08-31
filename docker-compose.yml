@@ -35,10 +35,12 @@ services:
   frontend:
     build:
       context: ./frontend
+      args:
+        - VITE_API_URL=${VITE_API_URL:-http://localhost:3000}
     container_name: mini_bitly_frontend
     restart: always
     ports:
-      - "5173:80" # On map le port local 5173 vers le port 80 de Nginx
+      - "80:80" # On map le port local 5173 vers le port 80 de Nginx
     depends_on:
       - backend
 

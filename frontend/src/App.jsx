@@ -1,6 +1,8 @@
 import { useState } from 'react'
 
 
+const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3000';
+
 function App() {
   const [url, setUrl] = useState('');
   const [shortUrl, setShortUrl] = useState('');
@@ -18,7 +20,7 @@ function App() {
 
     setLoading(true);
     try {
-      const response = await fetch('http://localhost:3000/api/shorten', {
+      const response = await fetch(`${API_URL}/api/shorten`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
